@@ -1,0 +1,55 @@
+<div class="global-referentials">
+  <!-- Floating decorative shapes (background) -->
+  <div class="floating-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <!-- Page header (styled like dashboard) -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>Référentiels globaux</h1>
+      <p class="subtitle">Gérer et superviser les référentiels institutionnels</p>
+    </div>
+  </header>
+  <div class="dashboard-content">
+    <div class="admin-sidebar">
+      <ul>
+        <li *ngFor="let s of sections" (click)="setSection(s)" [class.active]="s===activeSection">{{s.title}}</li>
+      </ul>
+    </div>
+
+    <div class="admin-content">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>{{activeSection.title}}</h2>
+        <div class="actions">
+          <button class="btn primary" (click)="add()">Ajouter</button>
+          <button class="btn secondary" (click)="loadAll()">Rafraîchir</button>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <table class="referentials-table">
+          <thead>
+            <tr><th>#</th><th>Nom</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of activeSection.items; let i = index">
+              <td>{{i + 1}}</td>
+              <td>{{item.name || item.title || item.email || item.label}}</td>
+              <td>
+                <button class="btn danger" (click)="remove(item)">Supprimer</button>
+              </td>
+            </tr>
+            <tr *ngIf="activeSection.items.length === 0">
+              <td colspan="3" class="empty">Aucun élément</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
